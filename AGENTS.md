@@ -55,6 +55,11 @@ npm run shot -- http://localhost:4321/map/ /tmp/map.png  # PNG of a page on a ru
 
 - **Never swallow an error.** Log it with `console.error` and a `[Module]` prefix (for example `[respond]`, `[AppState.method]`); `src/scripts/shell/errors.ts` also logs every uncaught error and rejection.
 
+### Branches and PRs
+
+- **`main` is ours and the base of every PR; `master` mirrors upstream.** The repo is a fork of `unbe/ai-shv-app`, so never commit to `master` ([branching.md](docs/plan/2026-11-23-astro-cloudflare/branching.md) syncs it and covers fixes for upstream). `gh` targets upstream on a fork by default: pass `-R simonsteiner/shv-meteo-web --base main`.
+- **Several PRs go up as a `gh stack` on `main`** and merge together once reviewed. Open work and the shipped stacks are in `docs/plan/2026-11-24-follow-ups/README.md`.
+
 ## Hard constraints
 
 - **Never add mock, sample or synthesized data.** No fake profiles, placeholder ratings, simulated measurements or generated trend curves; show an empty or error state when real data is missing.
