@@ -58,11 +58,11 @@ npm run shot -- http://localhost:4321/map/ /tmp/map.png  # PNG of a page on a ru
 ### Branches and PRs
 
 - **`main` is ours and the base of every PR; `master` mirrors upstream.** The repo is a fork of `unbe/ai-shv-app`, so never commit to `master` ([branching.md](docs/plan/2026-11-23-astro-cloudflare/branching.md) syncs it and covers fixes for upstream). `gh` targets upstream on a fork by default: pass `-R simonsteiner/shv-meteo-web --base main`.
-- **Several PRs go up as a `gh stack` on `main`** and merge together once reviewed. Open work and the shipped stacks are in `docs/plan/2026-11-24-follow-ups/README.md`.
+- **PRs that build on each other go up as a `gh stack` on `main`**; independent ones go up as separate PRs off `main`, unless the owner wants them merged in one go (`docs/plan/2026-11-24-follow-ups/README.md`, Delivery). Open work and what shipped are in that plan.
 
 ## Hard constraints
 
-- **This repo is public: name no private project.** Docs, commit messages and PR bodies call our other Astro projects "our reference Astro project" or "the secondary reference" (as `docs/plan/2026-11-23-astro-cloudflare/conventions.md` does), never by name or local path. Check the diff, the commit messages and the PR body before pushing.
+- **This repo is public: name no private project.** Docs, commit messages and PR bodies call our other Astro projects "the reference project" or "the secondary reference" (as `docs/plan/2026-11-23-astro-cloudflare/conventions.md` does), never by name or local path. Check the diff, the commit messages and the PR body before pushing.
 - **Never add mock, sample or synthesized data.** No fake profiles, placeholder ratings, simulated measurements or generated trend curves; show an empty or error state when real data is missing.
 - **Never accept or store SHV passwords, and never send tokens to the browser.** The site has no member login, and the header shows no login or member-portal button until it can do something for a logged-in member. If login returns, it follows the member check research in `docs/research/` and the plan item for it in `docs/plan/`.
 - **No member data in the browser.** `purgeLegacyAuth` (`src/scripts/settings.ts`) clears the old `shv_session_id` and `shv_profile` keys on every page load.
